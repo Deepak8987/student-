@@ -46,7 +46,7 @@ Import `postman_collection.json` into Postman. It contains requests for registra
 
 ## Links
 
-- GitHub target provided by the team: https://github.com/Deepak8987/student-
+- GitHub repository: https://github.com/Deepak8987/student-
 - Render service: no live URL was included in the submitted files.
 
 See `DEPLOYMENT.md` for the Render setup steps.
