@@ -1,32 +1,22 @@
 const jwt = require("jsonwebtoken");
 
-// checks if the user has sent a valid token
-// token should be sent in header like:  Authorization: Bearer <token>
 const verifyToken = (req, res, next) => {
-  const authHeader = req.headers.authorization;
-
-  if (!authHeader || !authHeader.startsWith("Bearer ")) {
-    return res.status(401).json({ message: "No token, access denied" });
-  }
-
-  const token = authHeader.split(" ")[1];
+  const token = req.headers.authorization?.split(" ")[1];
+  if (!token) return res.status(401).json({ message: "Please log in first" });
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = decoded; // now we can use req.user.id and req.user.role
+    req.user = jwt.verify(token, process.env.JWT_SECRET);
     next();
   } catch (error) {
-    res.status(401).json({ message: "Token is not valid or expired" });
+    res.status(401).json({ message: "Token is invalid or expired" });
   }
 };
 
-// allows only admin users (use it after verifyToken)
 const isAdmin = (req, res, next) => {
-  if (req.user && req.user.role === "admin") {
-    next();
-  } else {
-    res.status(403).json({ message: "Access denied, admin only" });
+  if (req.user.role !== "admin") {
+    return res.status(403).json({ message: "Admin access only" });
   }
+  next();
 };
 
 module.exports = { verifyToken, isAdmin };

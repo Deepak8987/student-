@@ -1,52 +1,44 @@
 # Employee Attendance Management System
 
-A small attendance API built with Node.js, Express, MongoDB, and JWT. Employees can register, log in, check in, check out, and view their attendance. Admin users can view attendance reports.
+A small Node.js, Express, and MongoDB API for employee attendance. Users can register and log in with JWT, check in and out, and view attendance. Admins can view daily and monthly reports.
 
 ## Team contributions
 
-| Member | Roll number | Contribution listed in the submitted project files |
+| Member | Roll number | Work listed in the submitted README |
 |---|---:|---|
 | Awanish Singh | 2402305022 | Project setup, user model, registration and login with JWT, authentication middleware |
-| Sajal Agarwal | 2402305087 | Attendance model, check-in, check-out, and attendance history |
-| Deepak Sharma | 2402305028 | Admin and report APIs, Postman collection, Render deployment guide |
+| Sajal Agarwal | 2402305087 | Attendance model, check-in, check-out, attendance history |
+| Deepak Sharma | 2402305028 | Admin and report APIs, Postman collection, Render deployment |
 
-## Run the project
+## Run locally
 
-1. Install Node.js and MongoDB, or create a MongoDB Atlas database.
-2. Run `npm install`.
-3. Copy `.env.example` to `.env` and add your database URL and JWT secret.
-4. Run `npm run dev` while working locally. Use `npm start` on Render.
+1. Run `npm install`.
+2. Copy `.env.example` to `.env`.
+3. Add your MongoDB URL to `MONGO_URI` and a long random value to `JWT_SECRET`.
+4. Run `npm run dev`.
 
-The API runs at `http://localhost:5000` by default.
+The API uses port 5000 by default.
 
-## Main API routes
+## Routes
 
-| Method | Route | Who can use it |
+| Method | Route | Access |
 |---|---|---|
-| POST | `/api/auth/register` | Anyone |
-| POST | `/api/auth/login` | Anyone |
+| POST | `/api/auth/register` | Public |
+| POST | `/api/auth/login` | Public |
 | GET | `/api/auth/me` | Signed-in user |
 | POST | `/api/attendance/check-in` | Signed-in user |
 | POST | `/api/attendance/check-out` | Signed-in user |
-| GET | `/api/attendance/my` | Signed-in user |
+| GET | `/api/attendance/my?month=YYYY-MM` | Signed-in user |
 | GET | `/api/attendance/today` | Signed-in user |
-| GET | `/api/reports/employees` | Admin |
-| GET | `/api/reports/attendance` | Admin |
-| GET | `/api/reports/daily` | Admin |
-| GET | `/api/reports/monthly` | Admin |
-| GET | `/api/reports/employee/:id` | Admin |
+| GET | `/api/reports/daily?date=YYYY-MM-DD` | Admin |
+| GET | `/api/reports/monthly?month=YYYY-MM` | Admin |
 
-Send the JWT in the request header as `Authorization: Bearer <token>`. The attendance history and report routes accept date filters described in the Postman collection.
+Send the JWT as `Authorization: Bearer <token>`. For this classroom demo, registration accepts `"role": "admin"` for trying the report routes.
 
-For this class project, registration accepts `"role": "admin"` to create an admin account for trying the report routes. Restrict admin account creation before using the project for real employee data.
+## Postman and Render
 
-## Postman
+Import `postman_collection.json` to try the main routes. The collection is included, but no run results were supplied.
 
-Import `postman_collection.json` into Postman. It contains requests for registration, login, attendance, reports, and a couple of access checks. The collection is included in the submitted files; no run results or screenshots were included.
+The Render service needs `MONGO_URI` and `JWT_SECRET` in its Environment settings. The current deployment failed because `MONGO_URI` was missing. See `DEPLOYMENT.md` to fix it. The public service URL is not live yet.
 
-## Links
-
-- GitHub repository: https://github.com/Deepak8987/student-
-- Render service: no live URL was included in the submitted files.
-
-See `DEPLOYMENT.md` for the Render setup steps.
+GitHub: https://github.com/Deepak8987/student-
